@@ -359,19 +359,6 @@ def auc_ap(scores: torch.Tensor, labels: Optional[torch.Tensor]) -> tuple[float,
     return float(roc_auc_score(y, score)), float(average_precision_score(y, score))
 
 
-def f1_at_true_ratio(scores: torch.Tensor, labels: Optional[torch.Tensor]) -> float:
-    if labels is None:
-        return float("nan")
-    y, score = labels.detach().cpu(), scores.detach().cpu()
-    anomaly_count = int(y.sum())
-    if anomaly_count == 0:
-        return 0.0
-    predicted = torch.zeros_like(y)
-    predicted[torch.topk(score, min(anomaly_count, score.numel())).indices] = 1
-    true_positive = (predicted * y).sum()
-    return float((2 * true_positive / (predicted.sum() + y.sum()).clamp_min(1)).item())
-
-
 def write_json(path: Path, value: object) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2), encoding="utf-8")

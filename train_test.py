@@ -10,7 +10,7 @@ from model import (ArbitrationPolicy, ModelConfig, Morphology, apply_source_anch
                    build_model, choose_native_expert, score_unlabelled_target,
                    update_normal_prototypes, weighted_bce)
 from utils import (DEFAULT_SOURCES, PAPER_TARGETS, SOURCE_FLOOR, SCORING_VARIANT,
-                   auc_ap, f1_at_true_ratio, load_evaluation_labels, load_source,
+                   auc_ap, load_evaluation_labels, load_source,
                    load_original_routing_gini, load_unlabelled_target, prepare_batch, resolve_device, set_seed,
                    sha256, write_json)
 
@@ -241,7 +241,6 @@ def evaluate_artifact(
         "metrics": metrics,
         "auc_roc": metrics["final"]["auroc"],
         "auprc": metrics["final"]["auprc"],
-        "f1_at_true_ratio": f1_at_true_ratio(scores["final"], labels),
         "delta_vs_transfer_auc": (
             metrics["final"]["auroc"] - metrics["transfer"]["auroc"]
         ),
